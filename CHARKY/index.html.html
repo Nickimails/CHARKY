@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHARKY | Tradición Boliviana Gourmet</title>
+    
+    <!-- Tipografías Premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --negro-carbon: #111111;
+            --rojo-charky: #8B1E1E;
+            --dorado-cobrizo: #C98A2E;
+            --blanco-calido: #F5F5F5;
+            --gris-oscuro: #2B2B2B;
+            --transicion: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background-color: var(--negro-carbon); 
+            color: var(--blanco-calido); 
+            font-family: 'Poppins', sans-serif; 
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* --- Header Sticky --- */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 15px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000;
+            transition: var(--transicion);
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+        }
+        header.scrolled { background: rgba(17, 17, 17, 0.98); border-bottom: 1px solid rgba(201, 138, 46, 0.2); padding: 10px 5%; }
+        
+        .logo img { height: 65px; width: auto; transition: var(--transicion); }
+        header.scrolled .logo img { height: 50px; }
+
+        .btn-wa-header {
+            background-color: #25D366;
+            color: white; padding: 10px 20px;
+            border-radius: 50px; font-weight: 600; font-size: 0.85rem;
+            text-decoration: none; display: flex; align-items: center; gap: 8px;
+            transition: var(--transicion);
+        }
+        .btn-wa-header:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3); }
+
+        /* --- Hero Section con Filtro --- */
+        #hero {
+            height: 100vh;
+            /* Filtro de oscurecimiento (0.65 de opacidad negra) para resaltar letras */
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('fondo-promo.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; padding: 0 10%;
+        }
+
+        .hero-content h1 { 
+            font-size: clamp(3rem, 10vw, 6rem); 
+            color: var(--dorado-cobrizo); 
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        .hero-content p { font-size: 1.2rem; max-width: 700px; margin-bottom: 30px; font-weight: 300; }
+
+        .btn-elegant {
+            padding: 15px 40px; border: 1px solid var(--dorado-cobrizo);
+            color: var(--dorado-cobrizo); text-decoration: none;
+            text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem;
+            transition: var(--transicion);
+        }
+        .btn-elegant:hover { background: var(--dorado-cobrizo); color: var(--negro-carbon); }
+
+        /* --- Secciones --- */
+        section { padding: 100px 10%; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .section-title { font-size: 3rem; color: var(--dorado-cobrizo); margin-bottom: 30px; text-align: center; }
+
+        /* --- Historia --- */
+        .historia-texto { max-width: 800px; margin: 0 auto; text-align: center; }
+        .historia-texto p { color: #ccc; margin-bottom: 25px; font-size: 1.1rem; }
+
+        /* --- Presentaciones --- */
+        #presentaciones { background-color: var(--gris-oscuro); }
+        .grid-productos { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 40px; margin-top: 50px; 
+        }
+
+        .card-producto {
+            background: var(--negro-carbon); padding: 40px; border-radius: 20px;
+            text-align: center; transition: var(--transicion);
+            border: 1px solid rgba(201, 138, 46, 0.1);
+        }
+        .card-producto:hover { transform: translateY(-10px); border-color: var(--dorado-cobrizo); }
+        .card-producto img { width: 100%; max-width: 250px; margin-bottom: 25px; transition: 0.5s; }
+        .card-producto:hover img { transform: scale(1.05); }
+        .card-producto h3 { font-size: 2rem; color: var(--dorado-cobrizo); margin-bottom: 15px; }
+        
+        .list-benefits { list-style: none; margin-bottom: 30px; color: #aaa; font-size: 0.9rem; }
+        .list-benefits li { margin-bottom: 8px; }
+
+        /* --- Síguenos --- */
+        .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .social-item {
+            padding: 30px; background: var(--gris-oscuro); border-radius: 15px;
+            text-decoration: none; color: white; display: flex; 
+            flex-direction: column; align-items: center; gap: 15px;
+            transition: var(--transicion); border: 1px solid transparent;
+        }
+        .social-item:hover { background: var(--rojo-charky); border-color: var(--dorado-cobrizo); }
+        .social-item i { font-size: 2.5rem; }
+
+        /* --- Footer --- */
+        footer { padding: 80px 10%; text-align: center; border-top: 1px solid #333; }
+        footer .logo-footer img { height: 80px; margin-bottom: 30px; }
+        .footer-socials { display: flex; justify-content: center; gap: 25px; margin-bottom: 30px; }
+        .footer-socials a { color: white; font-size: 1.5rem; transition: 0.3s; }
+        .footer-socials a:hover { color: var(--dorado-cobrizo); }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; }
+            .hero-content h1 { font-size: 3.5rem; }
+            section { padding: 80px 5%; }
+            .section-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="logo">
+            <img src="logo-redondo.png" alt="CHARKY Logo">
+        </div>
+        <a href="https://wa.me/qr/4DF5FU7ZPLWAE1" class="btn-wa-header" target="_blank">
+            <i class="fab fa-whatsapp"></i> <span>WhatsApp</span>
+        </a>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1 class="reveal">CHARKY</h1>
+            <p class="reveal">Tradición boliviana con un toque de innovación.</p>
+            <p class="reveal" style="font-weight: 300; opacity: 0.9; font-size: 1rem;">
+                El auténtico sabor del charque cruceño viaja desde Bolivia hasta Barcelona para quienes llevan su tierra en el corazón.
+            </p>
+            <a href="#historia" class="btn-elegant reveal">Descubrir nuestra historia</a>
+        </div>
+    </section>
+
+    <!-- Historia -->
+    <section id="historia">
+        <div class="historia-texto">
+            <h2 class="section-title reveal">Conoce CHARKY</h2>
+            <p class="reveal">En CHARKY creemos que los sabores también cuentan historias. Cada uno de nuestros productos nace con el propósito de preservar la esencia del charque tradicional de <strong>Santa Cruz de la Sierra</strong> y llevarla más allá de las fronteras bolivianas.</p>
+            <p class="reveal">Queremos que, al abrir un envase de CHARKY, puedas reencontrarte con los aromas, los sabores y los recuerdos que forman parte de tu identidad.</p>
+            <p class="reveal">Cada presentación refleja nuestro compromiso con la calidad y el respeto por la tradición cruceña, adaptando un producto emblemático de Bolivia a las exigencias del mercado internacional.</p>
+        </div>
+    </section>
+
+    <!-- Presentaciones -->
+    <section id="presentaciones">
+        <h2 class="section-title reveal">Nuestras Versiones</h2>
+        <div class="grid-productos">
+            <!-- Envase Redondo -->
+            <div class="card-producto reveal">
+                <img src="envase-redondo.png" alt="Charky Redondo">
+                <h3>Edición Circular</h3>
+                <ul class="list-benefits">
+                    <li><i class="fas fa-fire"></i> Picante Perfecto</li>
+                    <li><i class="fas fa-heart"></i> Hecho con Amor</li>
+                    <li><i class="fas fa-dumbbell"></i> Alto en Proteína</li>
+                </ul>
+                <a href="https://wa.me/qr/4DF5FU7ZPLWAE1" class="btn-elegant" style="display: block;">Consultar WhatsApp</a>
+            </div>
+
+            <!-- Envase Rectangular -->
+            <div class="card-producto reveal">
+                <img src="envase-rectangular.png" alt="Charky Rectangular">
+                <h3>Edición Rectangular</h3>
+                <ul class="list-benefits">
+                    <li><i class="fas fa-fire"></i> Picante Perfecto</li>
+                    <li><i class="fas fa-heart"></i> Hecho con Amor</li>
+                    <li><i class="fas fa-dumbbell"></i> Alto en Proteína</li>
+                </ul>
+                <a href="https://wa.me/qr/4DF5FU7ZPLWAE1" class="btn-elegant" style="display: block;">Consultar WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Redes Sociales -->
+    <section id="redes">
+        <h2 class="section-title reveal">Síguenos</h2>
+        <div class="social-grid">
+            <a href="https://www.facebook.com/profile.php?id=61591127565636" class="social-item reveal" target="_blank">
+                <i class="fab fa-facebook-f"></i>
+                <span>Facebook</span>
+            </a>
+            <a href="https://www.instagram.com/charky_bolivia" class="social-item reveal" target="_blank">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+            </a>
+            <a href="https://www.tiktok.com/@charky_bolivia" class="social-item reveal" target="_blank">
+                <i class="fab fa-tiktok"></i>
+                <span>TikTok</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo-footer">
+            <img src="logo-redondo.png" alt="Charky Logo">
+        </div>
+        <p style="margin-bottom: 20px;">"Tradición boliviana con un toque de innovación."</p>
+        <div class="footer-socials">
+            <a href="https://wa.me/qr/4DF5FU7ZPLWAE1"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61591127565636"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/charky_bolivia"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@charky_bolivia"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p style="font-size: 0.7rem; opacity: 0.4;">&copy; CHARKY 2026. TODOS LOS DERECHOS RESERVADOS.</p>
+    </footer>
+
+    <script>
+        // Cambio de Header al hacer Scroll
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Animación de aparición suave
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
